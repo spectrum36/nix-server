@@ -31,12 +31,11 @@
       system = "x86_64-linux";
     in {
       nixosConfigurations.torment-node = nixpkgs.lib.nixosSystem {
-        
-inherit system;
+        inherit system;
         specialArgs = { inherit inputs; };
         modules = [
           ./configuration.nix
-          sharktasks.nixosModules.default
+          sharkTasks.nixosModules.default
           home-manager.nixosModules.home-manager
           gasTrack.nixosModules.default
           {
