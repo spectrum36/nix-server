@@ -3,7 +3,6 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nixpkgs-master.url = "github:NixOS/nixpkgs/master";
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -12,42 +11,41 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    noctalia.url = "github:noctalia-dev/noctalia";
     nixvim.url = "github:spectrum36/shark-nixvim";
-    ftlman = {
-      url ="github:afishhh/ftlman";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    sharktasks.url = "github:spectrum36/shark-task";
+    gasTrack.url = "path:/home/spec/Projects/go/gas-go";
+
   };
 
   outputs = {
     home-manager,
+    gasTrack,
+    sharkTasks,
     nixpkgs,
-    nixpkgs-master,
     nixvim,
-    noctalia,
     self,
     sops-nix,
-    ftlman,  
     ...
     }@inputs:
     let
       system = "x86_64-linux";
     in {
-      nixosConfigurations.nix-node = nixpkgs.lib.nixosSystem {
-        inherit system;
-        specialArgs = { inherit inputs; };
-        modules = [
-          ./hosts/nix-node/configuration.nix
-          ./hardware-configuration.nix
-        ];
-      };
       nixosConfigurations.torment-node = nixpkgs.lib.nixosSystem {
-        inherit system;
+        
+inherit system;
         specialArgs = { inherit inputs; };
         modules = [
-          ./hosts/nix-node/configuration.nix
-          ./hardware-configuration.nix
+          ./configuration.nix
+          sharktasks.nixosModules.default
+          home-manager.nixosModules.home-manager
+          gasTrack.nixosModules.default
+          {
+            environment.systemPackages = [
+              nixvim.packages.${system}.default
+              nixvim.packages.${system}.pvim
+            ];
+          }
+
         ];
       };
 
