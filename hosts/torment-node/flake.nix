@@ -12,7 +12,7 @@
     gasTrack.url = "path:/home/spec/Projects/go/gas-go";
   };
 
-  outputs ={
+  outputs = {
     self,
     gasTrack,
     nixpkgs,
@@ -29,14 +29,9 @@
         specialArgs = { inherit inputs; };
         modules = [
           ./configuration.nix
+          ./hardware-configuration.nix
           sharktasks.nixosModules.default
-          home-manager.nixosModules.home-manager
           gasTrack.nixosModules.default
-          {
-            home-manager.useGlobalPkgs = true;
-            home-manager.useUserPackages = true;
-            #home-manager.users.spec = import ./home/home.nix;
-          }
           {
             environment.systemPackages = [
               nixvim.packages.${system}.default
