@@ -20,7 +20,7 @@
   outputs = {
     home-manager,
     gasTrack,
-    sharkTasks,
+    sharktasks,
     nixpkgs,
     nixvim,
     self,
@@ -35,7 +35,7 @@
         specialArgs = { inherit inputs; };
         modules = [
           ./configuration.nix
-          sharkTasks.nixosModules.default
+          sharktasks.nixosModules.default
           home-manager.nixosModules.home-manager
           gasTrack.nixosModules.default
           {
