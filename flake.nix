@@ -35,7 +35,6 @@
         specialArgs = { inherit inputs; };
         modules = [
           ./hosts/torment-node/configuration.nix
-          ./hardware-configuration.nix
           sharktasks.nixosModules.default
           home-manager.nixosModules.home-manager
           gasTrack.nixosModules.default

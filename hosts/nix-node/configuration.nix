@@ -7,6 +7,7 @@
 {
   imports = [
     # Include the results of the hardware scan.
+    ./hardware-configuration.nix
     ./media-stack.nix
   ];
   home-manager.users.spec = {
