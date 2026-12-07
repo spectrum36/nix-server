@@ -11,6 +11,7 @@
     ./sudoless.nix
     ./samba.nix
     ./gasTrack.nix
+    ./hardware-configuration.nix
   ];
 
   # Use the systemd-boot EFI boot loader.
