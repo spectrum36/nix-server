@@ -1,0 +1,28 @@
+services:
+  slskd:
+    image: slskd/slskd
+    container_name: slskd
+    user: "1000:100"
+    ports:
+      - "5030:5030"
+      - "5031:5031"
+      - "50300:50300"
+    environment:
+      - SLSKD_REMOTE_CONFIGURATION=true
+      - SLSKD_SLSK_USERNAME=spectrum
+      - SLSKD_SLSK_PASSWORD=hotwheels
+      - SLSKD_DOWNLOADS_DIR=/music
+      - SLSKD_INCOMPLETE_DIR=/downloads/incomplete
+      - SLSKD_SHARED_DIR=/shared
+      - SLSKD_UMASK=000
+    volumes:
+      - /home/spec/media/music:/shared
+      - /home/spec/media/slskd/app:/app
+      - /home/spec/media/music/slskd:/music
+      - /home/spec/media/slskd/downloads:/downloads
+    restart: unless-stopped
+    develop:
+      watch:
+        - action: restart
+          path: docker-compose.yaml
+

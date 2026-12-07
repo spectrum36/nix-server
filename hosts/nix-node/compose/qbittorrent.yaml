@@ -1,0 +1,23 @@
+services:
+  qbittorrent:
+    image: lscr.io/linuxserver/qbittorrent:latest
+    container_name: qbittorrent
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/CST
+      - WEBUI_PORT=5033
+      - TORRENTING_PORT=6881
+    volumes:
+      - /home/spec/qbittorrent/config:/config
+      - /home/spec/media/downloads:/downloads
+    ports:
+      - 5033:5033
+      - 6881:6881
+      - 6881:6881/udp
+    stop_grace_period: "10s" #optional
+    restart: unless-stopped
+    develop:
+      watch:
+        - action: restart
+          path: docker-compose.yaml

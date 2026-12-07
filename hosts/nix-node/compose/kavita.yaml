@@ -1,0 +1,14 @@
+services:
+    kavita:
+        image: jvmilazz0/kavita:latest    # Using the stable branch from the official dockerhub repo.
+        container_name: kavita
+        volumes:
+            - /home/spec/media/books/manga:/manga
+            - /home/spec/media/books/comics:/comics
+            - /home/spec/media/books/books:/books
+            - /home/spec/media/kavita/config:/kavita/config
+        environment:
+            - TZ=America/Chicago
+        ports:
+            - "8090:5000"
+        restart: unless-stopped

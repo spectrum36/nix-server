@@ -1,0 +1,15 @@
+services:
+  bazarr:
+    image: lscr.io/linuxserver/bazarr:latest
+    container_name: bazarr
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=America/Chicago
+    volumes:
+      - /home/spec/media/bazarr/config:/config
+      - /mnt/extdrive/media-store/movies:/movies #optional
+      - /mnt/extdrive/media-store/shows:/tv #optional
+    ports:
+      - 8097:6767
+    restart: unless-stopped

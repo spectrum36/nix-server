@@ -1,0 +1,16 @@
+services:
+  jellyfin:
+    image: lscr.io/linuxserver/jellyfin:latest
+    container_name: jellyfin
+    environment:
+      - PUID=1000
+      - PGID=100
+      - TZ=America/Chicago
+      - JELLYFIN_PublishedServerUrl=http://nix-node #optional
+    volumes:
+      - /home/spec/media/jellyfin/library:/config
+      - /home/spec/media/music/:/data/music
+      - /mnt/extdrive/media-store:/data/video
+    ports:
+      - 8096:8096
+    restart: unless-stopped
