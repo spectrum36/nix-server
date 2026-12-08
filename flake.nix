@@ -43,7 +43,6 @@
               nixvim.packages.${system}.pvim
             ];
           }
-
         ];
       };
 
@@ -64,4 +63,6 @@
           }
         ];
       };
+    };
+
 }
