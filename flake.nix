@@ -13,8 +13,7 @@
     };
     nixvim.url = "github:spectrum36/shark-nixvim";
     sharktasks.url = "github:spectrum36/shark-task";
-    gasTrack.url = "path:/home/spec/Projects/go/gas-go";
-
+    gasTrack.url = "github:spectrum36/gas-track-job-go";
   };
 
   outputs = {
