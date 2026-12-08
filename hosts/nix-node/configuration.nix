@@ -120,16 +120,6 @@
   # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
   system.stateVersion = "26.05"; # Did you read the comment?
 
-  # neovim config
-  programs.neovim = {
-    configure = {
-      customRC = ''
-                set tabstop=2
-        	set shiftwidth=2
-        	set expandTabs=true
-      '';
-    };
-  };
   #zsh setup
   users.extraUsers.spec = {
     shell = pkgs.fish;
