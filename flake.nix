@@ -48,5 +48,21 @@
         ];
       };
 
-  };
+      nixosConfigurations.nix-node = nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit inputs; };
+        modules = [
+          ./hosts/nix-node/configuration.nix
+          home-manager.nixosModules.home-manager
+          {
+            home-manager.useGlobalPkgs = true;
+            home-manager.useUserPackages = true;
+          }
+          { 
+            environment.systemPackages = [
+              nixvim.packages.${system}.default
+              nixvim.packages.${system}.pvim 
+            ];
+          }
+        ];
+      };
 }
