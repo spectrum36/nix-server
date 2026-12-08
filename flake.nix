@@ -35,7 +35,6 @@
         modules = [
           ./hosts/torment-node/configuration.nix
           sharktasks.nixosModules.default
-          home-manager.nixosModules.home-manager
           gasTrack.nixosModules.default
           {
             environment.systemPackages = [
