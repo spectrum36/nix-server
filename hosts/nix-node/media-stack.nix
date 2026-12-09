@@ -7,8 +7,8 @@
       wantedBy = [ "multi-user.target" ];
       description = "slskd";
       serviceConfig = {
-        ExecStart = ''/run/current-system/sw/bin/docker compose -f /etc/nixos/compose/slskd.yaml up'';
-        ExecStop = ''/run/current-system/sw/bin/docker compose -f /etc/nixos/compose/slskd.yaml down'';
+        ExecStart = ''/run/current-system/sw/bin/docker compose -f /etc/nixos/hosts/nix-node/compose/slskd.yaml up'';
+        ExecStop = ''/run/current-system/sw/bin/docker compose -f /etc/nixos/hosts/nix-node/compose/slskd.yaml down'';
       };
     };
     
@@ -18,8 +18,8 @@
       wantedBy = [ "multi-user.target" "docker.target" ];
       description = "jellyfin";
       serviceConfig = {
-        ExecStart = ''/run/current-system/sw/bin/docker compose -f /etc/nixos/compose/jellyfin.yaml up'';
-        ExecStop = ''/run/current-system/sw/bin/docker compose -f /etc/nixos/compose/jellyfin.yaml down'';
+        ExecStart = ''/run/current-system/sw/bin/docker compose -f /etc/nixos/hosts/nix-node/compose/jellyfin.yaml up'';
+        ExecStop = ''/run/current-system/sw/bin/docker compose -f /etc/nixos/hosts/nix-node/compose/jellyfin.yaml down'';
       };
     };
 
@@ -29,8 +29,8 @@
       wantedBy = [ "multi-user.target" "docker.target"] ;
       description = "kavita";
       serviceConfig = {
-        ExecStart = ''/run/current-system/sw/bin/docker compose -f /etc/nixos/compose/kavita.yaml up'';
-        ExecStop = ''/run/current-system/sw/bin/docker compose -f /etc/nixos/compose/kavita.yaml down'';
+        ExecStart = ''/run/current-system/sw/bin/docker compose -f /etc/nixos/hosts/nix-node/compose/kavita.yaml up'';
+        ExecStop = ''/run/current-system/sw/bin/docker compose -f /etc/nixos/hosts/nix-node/compose/kavita.yaml down'';
       };
     };
 
@@ -40,8 +40,8 @@
       wantedBy = [ "multi-user.target" ];
       description = "metube";
       serviceConfig = {
-        ExecStart = ''/run/current-system/sw/bin/docker compose -f /etc/nixos/compose/metube.yaml up'';
-        ExecStop = ''/run/current-system/sw/bin/docker compose -f /etc/nixos/compose/metube.yaml down'';
+        ExecStart = ''/run/current-system/sw/bin/docker compose -f /etc/nixos/hosts/nix-node/compose/metube.yaml up'';
+        ExecStop = ''/run/current-system/sw/bin/docker compose -f /etc/nixos/hosts/nix-node/compose/metube.yaml down'';
       };
     };
     /*
@@ -62,8 +62,8 @@
       wantedBy = [ "multi-user.target" "docker.target" ];
       description = "bazarr";
       serviceConfig = {
-        ExecStart = ''/run/current-system/sw/bin/docker compose -f /etc/nixos/compose/bazarr.yaml up'';
-        ExecStop = ''/run/current-system/sw/bin/docker compose -f /etc/nixos/compose/bazarr.yaml down'';
+        ExecStart = ''/run/current-system/sw/bin/docker compose -f /etc/nixos/hosts/nix-node/compose/bazarr.yaml up'';
+        ExecStop = ''/run/current-system/sw/bin/docker compose -f /etc/nixos/hosts/nix-node/compose/bazarr.yaml down'';
       };
     };
   };
