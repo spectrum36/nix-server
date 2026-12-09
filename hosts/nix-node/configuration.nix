@@ -69,6 +69,22 @@
     };
   };
 
+  security.sudo.extraRules = [
+    {
+      users = [ "spec" ];
+      commands = [
+        {	
+          command = "/run/current-system/sw/bin/nixos-rebuild";
+          options = [ "NOPASSWD" ];
+        }
+        {	
+          command = "/run/current-system/sw/bin/git";
+          options = [ "NOPASSWD" ];
+        }
+      ];
+     };
+    }
+   ];
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
