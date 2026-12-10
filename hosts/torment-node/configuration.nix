@@ -7,7 +7,7 @@
 {
   imports = [
     # Include the results of the hardware scan.
-    ./factorio.nix
+    #./factorio.nix
     ./sudoless.nix
     ./samba.nix
     ./gasTrack.nix
