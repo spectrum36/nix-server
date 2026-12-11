@@ -2,7 +2,7 @@
   services.gasTrack = {
     enable = true;
     settings = {
-      pubUrl = "https://torment-node:5030/gasTest";
+      pubUrl = "https://ntfy.sh/gasPrice";
       privUrl = "http://torment-node:5030/gasTest";
       alertUrl = "http://tormenr-node:5030/gasTest";
       stores = [
