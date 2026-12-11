@@ -71,7 +71,12 @@
 
   #shared service configuration
   services = {
-    openssh.enable = true;
+    openssh = {
+      enable = true;
+      settings = {
+        streamLocalBindUnlink = "yes";
+      };
+    };
     tailscale.enable = true;
     xserver.xkb = {
       layout = "us";
