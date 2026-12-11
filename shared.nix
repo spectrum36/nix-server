@@ -44,7 +44,7 @@
 
   nix.settings.experimental-features = [
     "nix-command"
-    "nix-flakes"
+    "flakes"
   ];
 
   nixpkgs.config = {
