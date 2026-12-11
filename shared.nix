@@ -1,4 +1,4 @@
-{ pkgs, ... }: {
+{ pkgs, lib, ... }: {
   boot = {
     loader = {
       efi.canTouchEfiVariables = true;
@@ -8,7 +8,7 @@
   };
 
   #shared packages
-  environment.SystemPackages = with pkgs; [
+  environment.systemPackages = with pkgs; [
     docker
     docker-compose
     ffmpeg
