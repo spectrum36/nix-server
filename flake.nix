@@ -33,6 +33,7 @@
         inherit system;
         specialArgs = { inherit inputs; };
         modules = [
+          ./shared
           ./hosts/torment-node/configuration.nix
           sharktasks.nixosModules.default
           gasTrack.nixosModules.default
@@ -48,6 +49,7 @@
       nixosConfigurations.nix-node = nixpkgs.lib.nixosSystem {
         specialArgs = { inherit inputs; };
         modules = [
+          ./shared
           ./hosts/nix-node/configuration.nix
           home-manager.nixosModules.home-manager
           {

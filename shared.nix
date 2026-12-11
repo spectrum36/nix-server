@@ -1,0 +1,107 @@
+{ pkgs, ... }: {
+  boot = {
+    loader = {
+      efi.canTouchEfiVariables = true;
+      systemd-boot.enable = true;
+    };
+    kernelPackages = pkgs.linuxPackages_latest;
+  };
+
+  #shared packages
+  environment.SystemPackages = with pkgs; [
+    docker
+    docker-compose
+    ffmpeg
+    gcc
+    gh
+    git
+    htop
+    kitty
+    tailscale
+    tmux
+    zsh
+  ];
+
+  #nerdonts incase i ever neeed to look at these things in person
+  fonts.packages = builtins.filter lib.attrsets.isDerivation (builtins.attrValues pkgs.nerd-fonts);
+
+  # Select internationalisation properties.
+  i18n.defaultLocale = "en_US.UTF-8";
+
+  i18n.extraLocaleSettings = {
+    LC_ADDRESS = "en_US.UTF-8";
+    LC_IDENTIFICATION = "en_US.UTF-8";
+    LC_MEASUREMENT = "en_US.UTF-8";
+    LC_MONETARY = "en_US.UTF-8";
+    LC_NAME = "en_US.UTF-8";
+    LC_NUMERIC = "en_US.UTF-8";
+    LC_PAPER = "en_US.UTF-8";
+    LC_TELEPHONE = "en_US.UTF-8";
+    LC_TIME = "en_US.UTF-8";
+  };
+
+  networking.networkmanager.enable = true;
+
+  nix.settings.experimental-features = [
+    "nix-command"
+    "nix-flakes"
+  ];
+
+  nixpkgs.config = {
+    allowUnfree = true;
+    allowUnsupportedSystem = true;
+  };
+
+  programs = {
+    fish = {
+      enable = true;
+    };
+
+    git = {
+      enable = true;
+      config = {
+        user = {
+          name = "spectrum36";
+          email = "aidanrm36@gmail.com";
+        };
+        init.defaultBranch = "main";
+      };
+    };
+  };
+
+  #shared service configuration
+  services = {
+    openssh.enable = true;
+    tailscale.enable = true;
+    xserver.xkb = {
+      layout = "us";
+      variant = "";
+    };
+    logind.settings.Login = {
+      HandleLidSwitch = "ignore";
+      HandleLidSwitchExternalPower = "ignore";
+      HandleLidSwitchDocked = "ignore";
+    };
+  };
+
+  time.timeZone = "America/Chicago";
+
+  users = {
+    extraUsers.spec = {
+      shell = pkgs.fish;
+    };
+    users = {
+      spec = {
+        isNormalUser = true;
+        extraGroups = [
+          "networkmanager"
+          "wheel"
+          "docker"
+        ];
+      };
+    };
+  };
+
+  virtualisation.docker.enable = true;
+
+}

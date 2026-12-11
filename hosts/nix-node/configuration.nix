@@ -14,55 +14,12 @@
     home.stateVersion = "26.05";
   };
 
-  nixpkgs.config.allowUnsupportedSystem = true;
-
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
-
-  # Bootloader.
-  boot = {
-    loader = {
-      systemd-boot.enable = true;
-      efi.canTouchEfiVariables = true;
-    };
-    kernelPackages = pkgs.linuxPackages_latest;
-  };
   networking = {
     hostName = "nix-node"; # Define your hostname.
-    networkmanager.enable = true;
     firewall.enable = false;
   };
-  # Set your time zone.
-  time.timeZone = "America/Chicago";
 
-  # Select internationalisation properties.
-  i18n.defaultLocale = "en_US.UTF-8";
-
-  i18n.extraLocaleSettings = {
-    LC_ADDRESS = "en_US.UTF-8";
-    LC_IDENTIFICATION = "en_US.UTF-8";
-    LC_MEASUREMENT = "en_US.UTF-8";
-    LC_MONETARY = "en_US.UTF-8";
-    LC_NAME = "en_US.UTF-8";
-    LC_NUMERIC = "en_US.UTF-8";
-    LC_PAPER = "en_US.UTF-8";
-    LC_TELEPHONE = "en_US.UTF-8";
-    LC_TIME = "en_US.UTF-8";
-  };
-
-  # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users = {
-    "spec" = {
-      isNormalUser = true;
-      description = "spectrum";
-      extraGroups = [
-        "networkmanager"
-        "wheel"
-        "docker"
-      ];
-    };
     "shak" = {
       isNormalUser = true;
       description = "stinky";
@@ -84,38 +41,12 @@
       ];
     }
   ];
-  # Allow unfree packages
-  nixpkgs.config.allowUnfree = true;
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
-    kitty
-    nano
-    tailscale
-    zsh
-    tmux
-    git
-    gh
-    docker
-    docker-compose
-    gcc
-    go
-    python314
-    python314Packages.pip
-    python314Packages.venvShellHook
     cloudflared
-    niv
-    ffmpeg
-    wget
-    htop
-    deno
-    sysstat
   ];
-
-  environment.variables = {
-    NIXPKGS_ALLOW_UNFREE = "1";
-  };
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
@@ -135,14 +66,8 @@
   # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
   system.stateVersion = "26.05"; # Did you read the comment?
 
-  #zsh setup
-  users.extraUsers.spec = {
-    shell = pkgs.fish;
-  };
-
   #fish config
   programs.fish = {
-    enable = true;
     interactiveShellInit = ''
       alias update="sudo nix flake update nixvim --flake /etc/nixos && sudo nixos-rebuild switch --flake /etc/nixos"
       alias upgrade="sudo nix flake update --flake /etc/nixos && sudo nixos-rebuild switch --flake /etc/nixos --upgrade"
@@ -171,26 +96,10 @@
       };
     };
 
-    tailscale.enable = true;
-
-    xserver.xkb = {
-      layout = "us";
-      variant = "";
-    };
-
-    logind.settings.Login = {
-      HandleLidSwitch = "ignore";
-      HandleLidSwitchExternalPower = "ignore";
-      HandleLidSwitchDocked = "ignore";
-    };
-    openssh.enable = true;
     nfs.server.enable = true;
     nfs.server.exports = ''
       /home/spec *(rw,no_subtree_check,no_root_squash)
       /mnt/extdrive/media-store *(rw,no_subtree_check,no_root_squash)
     '';
   };
-
-  #docker setup
-  virtualisation.docker.enable = true;
 }
