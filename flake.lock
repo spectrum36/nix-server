@@ -27,11 +27,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1797023537,
-        "narHash": "sha256-tB81Kq1C2ikMKHNaNW+GA1oHnwB34Cmmne6ejTbE0hs=",
+        "lastModified": 1797094081,
+        "narHash": "sha256-qPSjlwtkgp6A4oZaOBlcYvL6QA95KtM4x7I7qOBUcvU=",
         "owner": "spectrum36",
         "repo": "gas-track-job-go",
-        "rev": "601e9de42d15b22f9816150259610263e448fe40",
+        "rev": "18f1c7f9b68e768db480d427a5cf1eed6f63b1ba",
         "type": "github"
       },
       "original": {
@@ -47,11 +47,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796790674,
-        "narHash": "sha256-QaGnMLLsQ5OAAZmbvCPVN3gzJbgQKctlXnc/ObujPvY=",
+        "lastModified": 1797038586,
+        "narHash": "sha256-BAeblF1vhRSieACIPO/f7nRQf3Sg+SjUnzUfTohkbkg=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "24e60be4c1e46ad242ef55631be1eabcb5f4065e",
+        "rev": "0b24159c6be524bdfa9f757e679c3d3f35cae85e",
         "type": "github"
       },
       "original": {
