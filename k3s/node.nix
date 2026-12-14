@@ -1,8 +1,13 @@
-{
+{config, ... }: {
+  sops.secret.k3s.token = {
+    owner = "k3s";
+    mode = "0400";
+  };
+
   services.k3s = {
     enable = true;
     role = "server";
-    token = "random sops thing";
     serverAddr = "https://192.168.1.235:6443";
+    token = config.sops.secrets.k3s.tokeb.path;
   };
 }

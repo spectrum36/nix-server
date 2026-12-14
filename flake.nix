@@ -35,6 +35,8 @@
           specialArgs = { inherit inputs; };
           modules = [
             ./shared.nix
+            ./k3s/main
+            ./k3s/fire
             ./hosts/torment-node/configuration.nix
             sharktasks.nixosModules.default
             sops-nix.nixosModules.sops
@@ -52,6 +54,8 @@
           specialArgs = { inherit inputs; };
           modules = [
             ./shared.nix
+            ./k3s/node
+            ./k3s/fire
             ./hosts/nix-node/configuration.nix
             home-manager.nixosModules.home-manager
             sops-nix.nixosModules.sops
@@ -71,6 +75,8 @@
           specialArgs = { inherit inputs; };
           modules = [
             ./shared.nix
+            ./k3s/node
+            ./k3s/fire
             ./hosts/woke-node/configuration.nix
             sops-nix.nixosModules.sops
             {
