@@ -16,7 +16,7 @@
 
   networking = {
     hostName = "nix-node"; # Define your hostname.
-    firewall.enable = false;
+    firewall.enable = true;
   };
 
   users.users = {
@@ -80,7 +80,7 @@
   # services setup
   services = {
     cloudflared = {
-      enable = true;
+      enable = false;
       tunnels = {
         "6a7116e8-773a-4f7f-8104-45ea9b7a8b03" = {
           credentialsFile = "/etc/cloudflared/6a7116e8-773a-4f7f-8104-45ea9b7a8b03.json";
