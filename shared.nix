@@ -1,4 +1,15 @@
 { pkgs, lib, ... }: {
+  sops ={
+    defaultSopsFile = "secrets.yaml";
+    secrets = {
+      "k3s/token" = {
+        owner = "k3s";
+        mode = "0400";
+      };
+    };
+  };
+
+
   boot = {
     loader = {
       efi.canTouchEfiVariables = true;
