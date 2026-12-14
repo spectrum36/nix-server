@@ -3,6 +3,6 @@
     enable = true;
     role = "server";
     clusterInit = true;
-    token = config.sops.secrets."k3s/token".path;
+    token = config.sops.secrets."token".path;
   };
 }

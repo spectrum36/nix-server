@@ -1,9 +1,8 @@
 { pkgs, lib, ... }: {
   sops ={
-    defaultSopsFile = "secrets.yaml";
+    defaultSopsFile = ./secrets.yaml;
     secrets = {
-      "k3s/token" = {
-        owner = "k3s";
+      "token" = {
         mode = "0400";
       };
     };
