@@ -37,6 +37,7 @@
             ./shared.nix
             ./hosts/torment-node/configuration.nix
             sharktasks.nixosModules.default
+            sops-nix.nixosModules.sops
             gasTrack.nixosModules.default
             {
               environment.systemPackages = [
@@ -53,6 +54,7 @@
             ./shared.nix
             ./hosts/nix-node/configuration.nix
             home-manager.nixosModules.home-manager
+            sops-nix.nixosModules.sops
             {
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
@@ -70,6 +72,7 @@
           modules = [
             ./shared.nix
             ./hosts/woke-node/configuration.nix
+            sops-nix.nixosModules.sops
             {
               environment.systemPackages = [
                 nixvim.packages.${system}.default
