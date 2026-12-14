@@ -29,40 +29,55 @@
     let
       system = "x86_64-linux";
     in {
-      nixosConfigurations.torment-node = nixpkgs.lib.nixosSystem {
-        inherit system;
-        specialArgs = { inherit inputs; };
-        modules = [
-          ./shared.nix
-          ./hosts/torment-node/configuration.nix
-          sharktasks.nixosModules.default
-          gasTrack.nixosModules.default
-          {
-            environment.systemPackages = [
-              nixvim.packages.${system}.default
-              nixvim.packages.${system}.pvim
-            ];
-          }
-        ];
-      };
+      nixosConfigurations = {
+        torment-node = nixpkgs.lib.nixosSystem {
+          inherit system;
+          specialArgs = { inherit inputs; };
+          modules = [
+            ./shared.nix
+            ./hosts/torment-node/configuration.nix
+            sharktasks.nixosModules.default
+            gasTrack.nixosModules.default
+            {
+              environment.systemPackages = [
+                nixvim.packages.${system}.default
+                nixvim.packages.${system}.pvim
+              ];
+            }
+          ];
+        };
 
-      nixosConfigurations.nix-node = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs; };
-        modules = [
-          ./shared.nix
-          ./hosts/nix-node/configuration.nix
-          home-manager.nixosModules.home-manager
-          {
-            home-manager.useGlobalPkgs = true;
-            home-manager.useUserPackages = true;
-          }
-          { 
-            environment.systemPackages = [
-              nixvim.packages.${system}.default
-              nixvim.packages.${system}.pvim 
-            ];
-          }
-        ];
+        nix-node = nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit inputs; };
+          modules = [
+            ./shared.nix
+            ./hosts/nix-node/configuration.nix
+            home-manager.nixosModules.home-manager
+            {
+              home-manager.useGlobalPkgs = true;
+              home-manager.useUserPackages = true;
+            }
+            { 
+              environment.systemPackages = [
+                nixvim.packages.${system}.default
+                nixvim.packages.${system}.pvim 
+              ];
+            }
+          ];
+        };
+        woke-node = nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit inputs; };
+          modules = [
+            ./shared.nix
+            ./hosts/woke-node/configuration.nix
+            {
+              environment.systemPackages = [
+                nixvim.packages.${system}.default
+                nixvim.packages.${system}.pvim
+              ];
+            }
+          ];
+        };
       };
     };
 
