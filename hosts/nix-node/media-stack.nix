@@ -2,7 +2,7 @@
   #media services
   systemd.services = {
     slskd = {
-      enable = true;
+      enable = false;
       after = [ "network.target"  "docker.target" ];
       wantedBy = [ "multi-user.target" ];
       description = "slskd";
@@ -13,7 +13,7 @@
     };
     
     jellyfin = {
-      enable = true;
+      enable = false;
       after = [ "network.target" ];
       wantedBy = [ "multi-user.target" "docker.target" ];
       description = "jellyfin";
@@ -35,7 +35,7 @@
     };
 
     metube = {
-      enable = true;
+      enable = false;
       after = [ "network.target" "docker.target" ];
       wantedBy = [ "multi-user.target" ];
       description = "metube";
@@ -82,17 +82,17 @@
       openFirewall = true;
     };
     prowlarr = {
-      enable = true;
+      enable = false;
       openFirewall = true;
     };
     lidarr = {
-      enable = true;
+      enable = false;
       dataDir = "/home/spec/media/music/lidarr";
       openFirewall = true;
       user = "spec";
     };
     flaresolverr = {
-      enable = true;
+      enable = false;
       openFirewall = true;
       port = 8191;
     };
@@ -100,7 +100,7 @@
 
   #qbittorrent
   services.qbittorrent = {
-    enable = true;
+    enable = false;
     torrentingPort = 6881;
     webuiPort = 5033;
     openFirewall = true;
