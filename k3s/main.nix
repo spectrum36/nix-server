@@ -1,8 +1,10 @@
 {config, ... }: {
+  imports = [
+    ./fire.nix
+    ./common.nix
+  ];
   services.k3s = {
-    enable = true;
     role = "server";
     clusterInit = true;
-    token = config.sops.secrets."token".path;
   };
 }

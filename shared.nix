@@ -112,6 +112,7 @@
           "networkmanager"
           "wheel"
           "docker"
+          "k3s"
         ];
       };
     };
