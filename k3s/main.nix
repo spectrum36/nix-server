@@ -1,4 +1,4 @@
-{config, ... }: {
+{config, pkgs, ... }: {
   imports = [
     ./fire.nix
     ./common.nix
@@ -7,4 +7,8 @@
     role = "server";
     clusterInit = true;
   };
+
+  environment.systemPackages = with pkgs; [
+    kubernetes-helm
+  ];
 }
