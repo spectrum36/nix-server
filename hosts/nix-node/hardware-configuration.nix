@@ -24,7 +24,6 @@
       options = [ "fmask=0077" "dmask=0077" ];
     };
 
-
   swapDevices =
     [ { device = "/dev/disk/by-uuid/10a31625-e0ae-49b8-9873-12b48c97def2"; }
     ];
