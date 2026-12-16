@@ -14,7 +14,7 @@
   boot.extraModulePackages = [ ];
 
   fileSystems."/" =
-    { device = "/dev/disk/by-uuid/8df84977-be13-4df4-97d7-26f45be83c2a";
+    { device = "/dev/disk/by-uuid/8f3dd7bf-e608-4cef-a829-55fab0929e0a";
       fsType = "ext4";
     };
 
@@ -25,7 +25,7 @@
     };
 
   swapDevices =
-    [ { device = "/dev/disk/by-uuid/10a31625-e0ae-49b8-9873-12b48c97def2"; }
+    [ { device = "/dev/disk/by-uuid/e7fec9c7-cc1c-46db-b88d-d91f80d95082"; }
     ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
