@@ -15,7 +15,19 @@
 
   fileSystems."/" =
     { device = "/dev/disk/by-uuid/8f3dd7bf-e608-4cef-a829-55fab0929e0a";
-      fsType = "ext4";
+      fsType = "btrfs";
+    };
+
+  fileSystems."/nix" =
+    { device = "/dev/disk/by-uuid/8f3dd7bf-e608-4cef-a829-55fab0929e0a";
+      fsType = "btrfs";
+      options = [ "subvol=nix" ];
+    };
+
+  fileSystems."/home" =
+    { device = "/dev/disk/by-uuid/8f3dd7bf-e608-4cef-a829-55fab0929e0a";
+      fsType = "btrfs";
+      options = [ "subvol=home" ];
     };
 
   fileSystems."/boot" =
