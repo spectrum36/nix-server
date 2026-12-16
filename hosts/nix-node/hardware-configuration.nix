@@ -24,10 +24,6 @@
       options = [ "fmask=0077" "dmask=0077" ];
     };
 
-  fileSystems."/mnt/extdrive" =
-    { device = "/dev/disk/by-uuid/0fe72c96-3aa4-4ac0-9b51-0f0d49d0f2bf";
-      fsType = "btrfs";
-    };
 
   swapDevices =
     [ { device = "/dev/disk/by-uuid/10a31625-e0ae-49b8-9873-12b48c97def2"; }
