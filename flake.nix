@@ -29,25 +29,21 @@
     let
       system = "x86_64-linux";
     in {
-      nixosConfigurations = {
-        torment-node = nixpkgs.lib.nixosSystem {
-          inherit system;
-          specialArgs = { inherit inputs; };
-          modules = [
-            ./shared.nix
-            ./k3s/main.nix
-            ./hosts/torment-node/configuration.nix
-            sharktasks.nixosModules.default
-            sops-nix.nixosModules.sops
-            gasTrack.nixosModules.default
-            {
-              environment.systemPackages = [
-                nixvim.packages.${system}.default
-                nixvim.packages.${system}.pvim
-              ];
-            }
-          ];
-        };
+      modules = {
+        torment-node = [
+          ./shared.nix
+          ./k3s/main.nix
+          ./hosts/torment-node/configuration.nix
+          sharktasks.nixosModules.default
+          sops-nix.nixosModules.sops
+          gasTrack.nixosModules.default
+          {
+            environment.systemPackages = [
+              nixvim.packages.${system}.default
+              nixvim.packages.${system}.pvim
+            ];
+          }
+        ];
 
         nix-node = nixpkgs.lib.nixosSystem {
           specialArgs = { inherit inputs; };
