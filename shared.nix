@@ -1,6 +1,6 @@
 { pkgs, lib, ... }: {
   sops ={
-    keyFile = "/home/spec/.config/sops/age/keys.txt";
+    age.keyFile = "/home/spec/.config/sops/age/keys.txt";
     defaultSopsFile = ./secrets.yaml;
     secrets = {
       "token" = {
