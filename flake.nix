@@ -28,59 +28,41 @@
     }@inputs:
     let
       system = "x86_64-linux";
+      common = [
+        ./shared.nix
+        {
+          environment.systemPackages = [
+            nixvim.packages.${system}.default
+            nixvim.packages.${system}.pvim
+          ];
+        }
+      ];
     in {
       modules = {
-        torment-node = [
-          ./shared.nix
+        torment-node = common ++ [
           ./k3s/main.nix
           ./hosts/torment-node/configuration.nix
           sharktasks.nixosModules.default
           sops-nix.nixosModules.sops
           gasTrack.nixosModules.default
+        ];
+
+        nix-node = common ++ [
+          ./k3s/node.nix
+          ./hosts/nix-node/configuration.nix
+          home-manager.nixosModules.home-manager
+          sops-nix.nixosModules.sops
           {
-            environment.systemPackages = [
-              nixvim.packages.${system}.default
-              nixvim.packages.${system}.pvim
-            ];
+            home-manager.useGlobalPkgs = true;
+            home-manager.useUserPackages = true;
           }
         ];
 
-        nix-node = nixpkgs.lib.nixosSystem {
-          specialArgs = { inherit inputs; };
-          modules = [
-            ./shared.nix
-            ./k3s/node.nix
-            ./hosts/nix-node/configuration.nix
-            home-manager.nixosModules.home-manager
-            sops-nix.nixosModules.sops
-            {
-              home-manager.useGlobalPkgs = true;
-              home-manager.useUserPackages = true;
-            }
-            { 
-              environment.systemPackages = [
-                nixvim.packages.${system}.default
-                nixvim.packages.${system}.pvim 
-              ];
-            }
-          ];
-        };
-        woke-node = nixpkgs.lib.nixosSystem {
-          specialArgs = { inherit inputs; };
-          modules = [
-            ./shared.nix
-            ./k3s/node.nix
-            ./hosts/woke-node/configuration.nix
-            sops-nix.nixosModules.sops
-            {
-              environment.systemPackages = [
-                nixvim.packages.${system}.default
-                nixvim.packages.${system}.pvim
-              ];
-            }
-          ];
-        };
+        woke-node = common ++ [
+          ./k3s/node.nix
+          ./hosts/woke-node/configuration.nix
+          sops-nix.nixosModules.sops
+        ];
       };
     };
-
 }
