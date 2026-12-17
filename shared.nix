@@ -20,6 +20,8 @@
 
   #shared packages
   environment.systemPackages = with pkgs; [
+    sops
+    age
     docker
     docker-compose
     ffmpeg
