@@ -11,7 +11,6 @@
     ./sudoless.nix
     ./samba.nix
     ./gasTrack.nix
-    ./hardware-configuration.nix
   ];
 
   networking.hostName = "torment-node"; # Define your hostname.
