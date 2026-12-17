@@ -24,6 +24,10 @@
           command = "/run/current-system/sw/bin/git";
           options = [ "NOPASSWD" ];
         }
+	{	
+          command = "/run/current-system/sw/bin/nix";
+          options = [ "NOPASSWD" ];
+        }
       ];
     }
   ];
