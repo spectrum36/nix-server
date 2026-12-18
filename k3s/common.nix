@@ -10,13 +10,17 @@
     };
     openiscsi = {
       enable = true;
-
+      name = "iqn.2024-09.tld.org.your:nixos-hostname";
     };
   };
 
   environment.variables.KUBECONFIG = "/etc/rancher/k3s/k3s.yaml";
 
   environment.systemPackages = with pkgs; [
+    nfs-utils
+    lsscsi
+    sg3_utils
+    multipath_tools
     openiscsi
   ];
 }
