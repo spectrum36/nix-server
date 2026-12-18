@@ -6,6 +6,7 @@
       extraFlags = toString [
         "--write-kubeconfig-mode 0640"
         "--write-kubeconfig-group k3s"
+        "--disable=local-storage"
       ];
     };
     openiscsi = {
@@ -22,5 +23,9 @@
     sg3_utils
     multipath-tools
     openiscsi
+  ];
+
+  systemd.tmpfile.rules = [
+    "L+ /usr/local/bin - - - - /run/current-system/sw/bin"
   ];
 }
