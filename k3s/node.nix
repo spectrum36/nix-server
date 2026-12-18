@@ -1,4 +1,4 @@
-{config, ... }: {
+{pkgs, config, ... }: {
   imports = [
     ./fire.nix
     ./common.nix
