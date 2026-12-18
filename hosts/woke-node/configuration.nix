@@ -5,6 +5,9 @@
 { config, pkgs, ... }:
 
 {
+  imports = [
+    ./nfs.nix
+  ];
   networking.hostName = "woke-node";
 
   environment.systemPackages = with pkgs; [
