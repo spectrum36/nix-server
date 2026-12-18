@@ -2,7 +2,7 @@
   services = {
     k3s = {
       enable = true;
-      tokenFile = config.sops.secrets."token".path;
+      token = config.sops.secrets."token".path;
       extraFlags = toString [
         "--write-kubeconfig-mode 0640"
         "--write-kubeconfig-group k3s"
