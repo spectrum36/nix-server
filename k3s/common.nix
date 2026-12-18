@@ -20,7 +20,7 @@
     nfs-utils
     lsscsi
     sg3_utils
-    multipath_tools
+    multipath-tools
     openiscsi
   ];
 }
