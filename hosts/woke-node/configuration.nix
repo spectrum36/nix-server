@@ -5,6 +5,9 @@
 { config, pkgs, ... }:
 
 {
+  imports = [
+    ./nfs.nix
+  ];
   networking.hostName = "woke-node";
 
   environment.systemPackages = with pkgs; [
@@ -22,6 +25,10 @@
         }
         {	
           command = "/run/current-system/sw/bin/git";
+          options = [ "NOPASSWD" ];
+        }
+	{	
+          command = "/run/current-system/sw/bin/nix";
           options = [ "NOPASSWD" ];
         }
       ];
