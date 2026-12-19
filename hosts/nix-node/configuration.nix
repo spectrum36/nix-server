@@ -102,7 +102,7 @@
     nfs.server.enable = true;
     nfs.server.exports = ''
       /home/spec *(rw,no_subtree_check,no_root_squash)
-      /mnt/extdrive/media-store *(rw,no_subtree_check,no_root_squash)
+      /home/spec/jellyfin *(rw,no_subtree_check,no_root_squash)
     '';
   };
 }
