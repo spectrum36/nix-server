@@ -6,6 +6,7 @@
       2380
       2049
       111
+      50300
     ];
 
     allowedUDPPorts = [
