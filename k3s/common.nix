@@ -27,5 +27,7 @@
 
   systemd.tmpfiles.rules = [
     "L+ /usr/local/bin - - - - /run/current-system/sw/bin"
+    "d /var/lib/longhorn 0755 root root -"
+    "h /var/lib/longhorn - - - - +C"
   ];
 }
