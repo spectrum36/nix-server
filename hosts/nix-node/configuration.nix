@@ -85,7 +85,6 @@
     nfs.server = {
       enable = true;
       exports = ''
-        /home/spec *(rw,no_subtree_check,no_root_squash)
         /home/spec/jellyfin *(rw,no_subtree_check,no_root_squash)
       '';
     };
