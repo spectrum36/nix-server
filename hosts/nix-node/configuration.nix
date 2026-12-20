@@ -82,27 +82,12 @@
 
   # services setup
   services = {
-    cloudflared = {
-      enable = false;
-      tunnels = {
-        "6a7116e8-773a-4f7f-8104-45ea9b7a8b03" = {
-          credentialsFile = "/etc/cloudflared/6a7116e8-773a-4f7f-8104-45ea9b7a8b03.json";
-          default = "http_status:404";
-
-          ingress = {
-            "jelly.torment-nexus.org" = "http://localhost:8096";
-            "book.torment-nexus.org" = "http://localhost:8090";
-            "navi.torment-nexus.org" = "http://localhost:4533";
-            "muse.torment-nexus.org" = "http://localhost:4533";
-          };
-        };
-      };
+    nfs.server = {
+      enable = true;
+      exports = ''
+        /home/spec *(rw,no_subtree_check,no_root_squash)
+        /home/spec/jellyfin *(rw,no_subtree_check,no_root_squash)
+      '';
     };
-
-    nfs.server.enable = true;
-    nfs.server.exports = ''
-      /home/spec *(rw,no_subtree_check,no_root_squash)
-      /home/spec/jellyfin *(rw,no_subtree_check,no_root_squash)
-    '';
   };
 }

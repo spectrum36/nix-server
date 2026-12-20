@@ -21,6 +21,7 @@
 
   #shared packages
   environment.systemPackages = with pkgs; [
+    cloudflared
     sops
     age
     docker
