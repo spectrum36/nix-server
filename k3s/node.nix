@@ -5,6 +5,6 @@
   ];
   services.k3s = {
     role = "server";
-    serverAddr = "https://192.168.1.235:6443";
+    serverAddr = "https://192.168.1.237:6443";
   };
 }
