@@ -5,7 +5,8 @@
   ];
   services.k3s = {
     role = "server";
-    clusterInit = true;
+    clusterInit = false;
+    serverAddr = "https://192.168.1.237";
   };
 
   environment.systemPackages = with pkgs; [
