@@ -13,7 +13,7 @@
   environment.systemPackages = with pkgs; [
   ];
 
-  system.stateVersion = "26.05";
+  system.stateVersion = "26.11";
 
   security.sudo.extraRules = [
     {
