@@ -9,10 +9,7 @@
     # Include the results of the hardware scan.
     ./media-stack.nix
   ];
-  home-manager.users.spec = {
-    home.stateVersion = "26.11";
-  };
-
+  
   networking = {
     hostName = "nix-node"; # Define your hostname.
     firewall.enable = true;

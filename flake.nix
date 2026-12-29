@@ -29,8 +29,12 @@
     let
       system = "x86_64-linux";
       common = [
+        sops-nix.nixosModules.sops
+        home-manager.nixosModules.home-manager
         ./shared.nix
         {
+          home-manager.useGlobalPkgs = true;
+          home-manager.useUserPackages = true;
           environment.systemPackages = [
             nixvim.packages.${system}.default
             nixvim.packages.${system}.pvim
@@ -43,35 +47,17 @@
           ./k3s/main.nix
           ./hosts/torment-node/configuration.nix
           sharktasks.nixosModules.default
-          sops-nix.nixosModules.sops
           gasTrack.nixosModules.default
-          {
-            home-manager.useGlobalPkgs = true;
-            home-manager.useUserPackages = true;
-          }
-
         ];
 
         nix-node = common ++ [
           ./k3s/node.nix
           ./hosts/nix-node/configuration.nix
-          home-manager.nixosModules.home-manager
-          sops-nix.nixosModules.sops
-          {
-            home-manager.useGlobalPkgs = true;
-            home-manager.useUserPackages = true;
-          }
         ];
 
         woke-node = common ++ [
           ./k3s/node.nix
           ./hosts/woke-node/configuration.nix
-          sops-nix.nixosModules.sops
-          {
-            home-manager.useGlobalPkgs = true;
-            home-manager.useUserPackages = true;
-          }
-
         ];
       };
     };

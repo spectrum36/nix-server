@@ -1,5 +1,7 @@
 { pkgs, lib, ... }: {
   sops ={
+
+
     age.keyFile = "/home/spec/.config/sops/age/keys.txt";
     defaultSopsFile = ./secrets.yaml;
     secrets = {
@@ -8,7 +10,6 @@
       };
     };
   };
-
 
   boot = {
     loader = {
@@ -39,6 +40,10 @@
 
   #nerdonts incase i ever neeed to look at these things in person
   fonts.packages = builtins.filter lib.attrsets.isDerivation (builtins.attrValues pkgs.nerd-fonts);
+
+  home-manager.users.spec = {
+    home.stateVersion = "26.11";
+  };
 
   # Select internationalisation properties.
   i18n.defaultLocale = "en_US.UTF-8";
