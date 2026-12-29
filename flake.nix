@@ -33,8 +33,12 @@
         home-manager.nixosModules.home-manager
         ./shared.nix
         {
-          home-manager.useGlobalPkgs = true;
-          home-manager.useUserPackages = true;
+          home-manager = {
+            useGlobalPkgs = true;
+            useUserPackages = true;
+            extraSpecialArgs = { inherit inputs ; };
+            users.spec = ./home.nix;
+          };
           environment.systemPackages = [
             nixvim.packages.${system}.default
             nixvim.packages.${system}.pvim
