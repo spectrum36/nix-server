@@ -45,6 +45,11 @@
           sharktasks.nixosModules.default
           sops-nix.nixosModules.sops
           gasTrack.nixosModules.default
+          {
+            home-manager.useGlobalPkgs = true;
+            home-manager.useUserPackages = true;
+          }
+
         ];
 
         nix-node = common ++ [
@@ -62,6 +67,11 @@
           ./k3s/node.nix
           ./hosts/woke-node/configuration.nix
           sops-nix.nixosModules.sops
+          {
+            home-manager.useGlobalPkgs = true;
+            home-manager.useUserPackages = true;
+          }
+
         ];
       };
     };

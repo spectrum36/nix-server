@@ -80,10 +80,7 @@
         fi
       '';
     };
-    nushell = {
-      enable = true;
-      configFile.source = ./shared-config/config.nu;
-    };
+    nushell.enable = true;
     fish = {
       enable = true;
     };
