@@ -68,6 +68,9 @@
   };
 
   programs = {
+    nushell = {
+      enable = true;
+    };
     fish = {
       enable = true;
     };
@@ -108,7 +111,7 @@
 
   users = {
     extraUsers.spec = {
-      shell = pkgs.fish;
+      shell = pkgs.nushell;
     };
     users = {
       spec = {
