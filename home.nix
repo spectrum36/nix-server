@@ -34,7 +34,7 @@
 
         $env.PATH = (
           $env.PATH | 
-          split.row (char esep ) |
+          split row (char esep ) |
           prepend /home/spec/.apps |
           append /usr/bin/env
         )
