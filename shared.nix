@@ -68,6 +68,14 @@
   };
 
   programs = {
+    #making my cicd script play well with nushell
+    bash = {
+      interactiveHSellInit = ''
+        if ! [ "$TERM" = "dumb" ] && [ -z "$BASH-_EXECUTION_STRING" ]; then
+          exec nu
+        fi
+      '';
+    };
     nushell = {
       enable = true;
     };
