@@ -82,9 +82,7 @@
     };
     nushell = {
       enable = true;
-      environmentVariables = {
-        KUBECONFIG = "/etc/rancher/k3s/k3s.yaml";
-      };
+      configFile.source = ./shared-config/config.nu;
     };
     fish = {
       enable = true;
