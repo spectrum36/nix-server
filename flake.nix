@@ -39,7 +39,7 @@
             useGlobalPkgs = true;
             useUserPackages = true;
             extraSpecialArgs = { inherit inputs ; };
-            users.spec = ./home.nix;
+            users.spec = ./home/home.nix;
           };
           environment.systemPackages = [
             nixvim.packages.${system}.default
