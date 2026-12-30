@@ -36,7 +36,6 @@
     tailscale
     tmux
     zsh
-    fish
   ];
 
   #nerdonts incase i ever neeed to look at these things in person
@@ -82,6 +81,8 @@
         fi
       '';
     };
+
+    fish.enable = true;
     git = {
       enable = true;
       config = {
