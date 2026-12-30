@@ -4,6 +4,13 @@ $env.config.completions.external.completer = {|spans|
 
 }
 
+$env.config.hinter.closure = {|ctx|
+    let token = ($ctx.line | str substring ..<$ctx.pos | split row -r '\s+' | last)
+    let hit = (ls $ctx.cwd | get name | path basename | where ($it | str starts-with $token) | sort | get -o 0)
+    if ($token | is-empty) or ($hit == null) { null } else { $hit | str substring ($token | str length).. }
+}
+
+
 $env.config = {
   show_banner: false
   completions: {
