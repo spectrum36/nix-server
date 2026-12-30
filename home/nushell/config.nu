@@ -14,8 +14,7 @@ let fish_completer = {|place|
         $'"($expanded_path | str replace --all "\"" "\\\"")"'
         } else {$value}
       }
-}]}
-  ")"}
+}
 
   $env.config = {
     show_banner: false
