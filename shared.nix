@@ -121,7 +121,7 @@
 
   users = {
     extraUsers.spec = {
-      shell = pkgs.nushell;
+      shell = pkgs.fish;
     };
     users = {
       spec = {

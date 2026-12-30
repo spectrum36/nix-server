@@ -17,5 +17,12 @@
       enable = true;
       enableNushellIntegration = true;
     };
+
+    atuin = {
+      enable = true;
+      settings = {
+        search_mode = "fuzzy";
+      };
+    };
   };
 }

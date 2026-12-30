@@ -1,15 +1,14 @@
 $env.config.completions.external.completer = {|spans|
   let results = (carapace $spans.0 nushell ...$spans | from json)
   if ($results | is-empty) { null } else { $results }
-
 }
 
 $env.config.use_ansi_coloring = true
 
-$env.config.hinter = {
-      max_lines: 1
-      style: { fg: "#6c7086" }
-}
+$env.config.color_config.shape_internalcall = "cyan_bold"
+$env.config.color_config.shape_external_resolved = "green_bold"
+$env.config.color_config.shape_external = "red"
+
 
 $env.config.hinter.closure = {|ctx|
     let token = ($ctx.line | str substring ..<$ctx.pos | split row -r '\s+' | last)
