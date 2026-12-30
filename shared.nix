@@ -36,6 +36,7 @@
     tailscale
     tmux
     zsh
+    fish
   ];
 
   #nerdonts incase i ever neeed to look at these things in person
@@ -118,6 +119,7 @@
   users = {
     users = {
       spec = {
+        shell = pkgs.fish;
         isNormalUser = true;
         extraGroups = [
           "networkmanager"
