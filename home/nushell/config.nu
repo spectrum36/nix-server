@@ -4,6 +4,13 @@ $env.config.completions.external.completer = {|spans|
 
 }
 
+$env.config.use_ansi_coloring = true
+
+$env.config.hinter = {
+      max_lines: 1
+      style: { fg: "#6c7086" }
+}
+
 $env.config.hinter.closure = {|ctx|
     let token = ($ctx.line | str substring ..<$ctx.pos | split row -r '\s+' | last)
     let hit = (ls $ctx.cwd | get name | path basename | where ($it | str starts-with $token) | sort | get -o 0)
