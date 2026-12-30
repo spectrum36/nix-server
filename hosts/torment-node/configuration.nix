@@ -46,18 +46,7 @@
 
   system.stateVersion = "26.11"; # Did you read the comment?
 
-  #fish
-  programs.fish = {
-    interactiveShellInit = ''
-      alias update="sudo nix flake update nixvim --flake /etc/nixos && sudo nixos-rebuild switch  --impure"
-      alias upgrade="sudo nix flake update --flake /etc/nixos && sudo nixos-rebuild switch --upgrade --impure"
-      alias nix-test="sudo nixos-rebuild test"
-      alias config="sudo nvim /etc/nixos/configuration.nix";
-      alias nomad="/home/spec/Projects/python/nomadnet/.venv/bin/nomadnet"
-    '';
-  };
-
-  #ftp/nfs stuff
+#ftp/nfs stuff
   services = {
     vsftpd = {
       enable = true;

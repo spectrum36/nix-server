@@ -66,17 +66,6 @@
   # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
   system.stateVersion = "26.11"; # Did you read the comment?
 
-  #fish config
-  programs.fish = {
-    interactiveShellInit = ''
-      alias update="sudo nix flake update nixvim --flake /etc/nixos && sudo nixos-rebuild switch --flake /etc/nixos"
-      alias upgrade="sudo nix flake update --flake /etc/nixos && sudo nixos-rebuild switch --flake /etc/nixos --upgrade"
-      alias nix-test="sudo nixos-rebuild test"
-      alias config="sudo nvim /etc/nixos/configuration.nix";
-      alias nomad="/home/spec/Projects/python/nomadnet/.venv/bin/nomadnet"
-    '';
-  };
-
   # services setup
   services = {
     nfs.server = {

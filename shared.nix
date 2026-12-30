@@ -81,10 +81,6 @@
         fi
       '';
     };
-    fish = {
-      enable = true;
-    };
-
     git = {
       enable = true;
       config = {
