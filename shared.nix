@@ -116,9 +116,6 @@
   time.timeZone = "America/Chicago";
 
   users = {
-    extraUsers.spec = {
-      shell = pkgs.fish;
-    };
     users = {
       spec = {
         isNormalUser = true;
