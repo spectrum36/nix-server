@@ -10,7 +10,7 @@
   programs = {
     lazygit = {
       enable = true;
-      enableFishIntegrations = true;
+      enableFishIntegration = true;
     };
   };
 }
