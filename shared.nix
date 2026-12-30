@@ -36,6 +36,7 @@
     tailscale
     tmux
     zsh
+    k9s
   ];
 
   #nerdonts incase i ever neeed to look at these things in person
